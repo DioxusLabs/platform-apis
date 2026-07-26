@@ -31,6 +31,14 @@ futures-channel = "0.3"
 futures-core = "0.3"
 objc2 = "0.6"
 dispatch2 = "0.3"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false }
+objc2-core-location = { version = "0.3", default-features = false }
+objc2-user-notifications = { version = "0.3", default-features = false }
+notify-rust = "4.11"
+rand = "0.9"
+time = { version = "0.3", features = ["serde", "parsing", "formatting"] }
+serde_repr = "0.1"
 platform-host = { path = "core/platform-host", version = "0.1.0" }
 platform-geolocation = { path = "core/platform-geolocation", version = "0.1.0" }
 platform-notification = { path = "core/platform-notification", version = "0.1.0" }

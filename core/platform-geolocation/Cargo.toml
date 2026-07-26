@@ -1,0 +1,34 @@
+[package]
+name = "platform-geolocation"
+description = "Framework-agnostic access to the device's current position"
+version = "0.1.0"
+edition = { workspace = true }
+license = { workspace = true }
+rust-version = { workspace = true }
+repository = { workspace = true }
+
+[package.metadata.docs.rs]
+targets = ["x86_64-linux-android"]
+
+[dependencies]
+platform-host = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+specta = { workspace = true, optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { workspace = true }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = { workspace = true }
+objc2-foundation = { workspace = true, features = ["NSArray", "NSError", "NSDate", "NSString"] }
+objc2-core-location = { workspace = true, features = [
+  "CLLocationManager",
+  "CLLocationManagerDelegate",
+  "CLLocation",
+  "CLError",
+] }
+
+[features]
+specta = ["dep:specta"]

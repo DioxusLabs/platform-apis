@@ -1,0 +1,48 @@
+[package]
+name = "platform-notification"
+description = "Framework-agnostic desktop and mobile notifications"
+version = "0.1.0"
+edition = { workspace = true }
+license = { workspace = true }
+rust-version = { workspace = true }
+repository = { workspace = true }
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-linux-android"]
+
+[dependencies]
+platform-host = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+rand = { workspace = true }
+time = { workspace = true }
+url = { workspace = true, features = ["serde"] }
+serde_repr = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = { workspace = true }
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2 = { workspace = true }
+block2 = { workspace = true }
+objc2-foundation = { workspace = true, features = ["NSString", "NSError", "NSArray", "NSDictionary", "NSValue", "NSDate"] }
+objc2-user-notifications = { workspace = true, features = [
+  "UNUserNotificationCenter",
+  "UNNotification",
+  "UNNotificationRequest",
+  "UNNotificationContent",
+  "UNNotificationTrigger",
+  "UNNotificationSettings",
+  "block2",
+] }
+
+[target."cfg(windows)".dependencies]
+win7-notifications = { version = "0.4.5", optional = true }
+windows-version = { version = "0.1", optional = true }
+
+[target."cfg(any(target_os = \"macos\", windows, target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"openbsd\", target_os = \"netbsd\"))".dependencies]
+notify-rust = { workspace = true }
+
+[features]
+windows7-compat = ["win7-notifications", "windows-version"]
