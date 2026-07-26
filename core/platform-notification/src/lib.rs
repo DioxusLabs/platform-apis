@@ -16,7 +16,7 @@ pub use platform_host::PermissionState;
 #[cfg(target_os = "android")]
 mod android;
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
-mod desktop;
+pub mod desktop;
 #[cfg(target_os = "ios")]
 mod ios;
 
