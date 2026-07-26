@@ -29,7 +29,7 @@ pub mod darwin;
 /// Serialized in the same representation as Tauri's
 /// `tauri::plugin::PermissionState` so that adapters can pass values through
 /// unchanged.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum PermissionState {
     /// Permission access has been granted.
@@ -37,6 +37,7 @@ pub enum PermissionState {
     /// Permission access has been denied.
     Denied,
     /// Permission must be requested first.
+    #[default]
     Prompt,
     /// Permission must be requested first, showing a rationale to the user.
     PromptWithRationale,

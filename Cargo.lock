@@ -4076,6 +4076,8 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "670fe793adbf3b5e93686d48a05a7ed7ee53dfa65d106ced4805fae8969059b2"
 dependencies = [
+ "bitflags 2.9.0",
+ "block2 0.6.2",
  "objc2 0.6.4",
  "objc2-foundation 0.3.0",
 ]
@@ -4447,6 +4449,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7edddbd0b52d732b21ad9a5fab5c704c14cd949e5e9a1ec5929a24fded1b904c"
 
 [[package]]
+name = "platform-geolocation"
+version = "0.1.0"
+dependencies = [
+ "jni",
+ "objc2 0.6.4",
+ "objc2-core-location",
+ "objc2-foundation 0.3.0",
+ "platform-host",
+ "serde",
+ "serde_json",
+ "specta",
+ "thiserror 2.0.12",
+]
+
+[[package]]
 name = "platform-host"
 version = "0.1.0"
 dependencies = [
@@ -4457,6 +4474,28 @@ dependencies = [
  "objc2 0.6.4",
  "serde",
  "thiserror 2.0.12",
+]
+
+[[package]]
+name = "platform-notification"
+version = "0.1.0"
+dependencies = [
+ "block2 0.6.2",
+ "jni",
+ "notify-rust",
+ "objc2 0.6.4",
+ "objc2-foundation 0.3.0",
+ "objc2-user-notifications",
+ "platform-host",
+ "rand 0.9.4",
+ "serde",
+ "serde_json",
+ "serde_repr",
+ "thiserror 2.0.12",
+ "time",
+ "url",
+ "win7-notifications",
+ "windows-version",
 ]
 
 [[package]]
