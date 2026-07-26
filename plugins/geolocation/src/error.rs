@@ -6,17 +6,14 @@ use serde::{ser::Serializer, Serialize};
 
 pub type Result<T> = std::result::Result<T, Error>;
 
-// TODO: Improve Error handling (different typed errors instead of one (stringified) PluginInvokeError for all mobile errors)
-
 #[derive(Debug, thiserror::Error)]
 #[cfg_attr(feature = "specta", derive(specta::Type))]
 pub enum Error {
-    #[cfg(mobile)]
     #[error(transparent)]
-    PluginInvoke(
+    Geolocation(
         #[cfg_attr(feature = "specta", serde(skip))]
         #[from]
-        tauri::plugin::mobile::PluginInvokeError,
+        platform_geolocation::Error,
     ),
 }
 

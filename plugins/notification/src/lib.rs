@@ -10,13 +10,9 @@
 )]
 
 use serde::Serialize;
-#[cfg(mobile)]
-use tauri::plugin::PluginHandle;
-#[cfg(desktop)]
-use tauri::AppHandle;
 use tauri::{
     plugin::{Builder, TauriPlugin},
-    Manager, Runtime,
+    AppHandle, Manager, Runtime,
 };
 
 pub use models::*;
@@ -38,29 +34,47 @@ pub use desktop::Notification;
 #[cfg(mobile)]
 pub use mobile::Notification;
 
+/// Build the `platform-notification` core handle from the Tauri app
+/// configuration.
+pub(crate) fn core_notification<R: Runtime>(
+    app: &AppHandle<R>,
+) -> platform_notification::Notification {
+    platform_notification::Notification::new(platform_notification::AppIdentity {
+        identifier: app.config().identifier.clone(),
+        product_name: app.config().product_name.clone(),
+        is_dev: tauri::is_dev(),
+    })
+}
+
+/// Convert the core crate's permission state into Tauri's (identical
+/// serialized representation).
+pub(crate) fn convert_permission_state(
+    state: platform_notification::PermissionState,
+) -> PermissionState {
+    match state {
+        platform_notification::PermissionState::Granted => PermissionState::Granted,
+        platform_notification::PermissionState::Denied => PermissionState::Denied,
+        platform_notification::PermissionState::Prompt => PermissionState::Prompt,
+        platform_notification::PermissionState::PromptWithRationale => {
+            PermissionState::PromptWithRationale
+        }
+    }
+}
+
 /// The notification builder.
 #[derive(Debug)]
 pub struct NotificationBuilder<R: Runtime> {
-    #[cfg(desktop)]
+    #[allow(dead_code)]
     app: AppHandle<R>,
-    #[cfg(mobile)]
-    handle: PluginHandle<R>,
+    core: platform_notification::Notification,
     pub(crate) data: NotificationData,
 }
 
 impl<R: Runtime> NotificationBuilder<R> {
-    #[cfg(desktop)]
-    fn new(app: AppHandle<R>) -> Self {
+    fn new(app: AppHandle<R>, core: platform_notification::Notification) -> Self {
         Self {
             app,
-            data: Default::default(),
-        }
-    }
-
-    #[cfg(mobile)]
-    fn new(handle: PluginHandle<R>) -> Self {
-        Self {
-            handle,
+            core,
             data: Default::default(),
         }
     }

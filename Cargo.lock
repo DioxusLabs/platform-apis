@@ -6625,7 +6625,9 @@ dependencies = [
 name = "tauri-plugin-geolocation"
 version = "2.3.2"
 dependencies = [
+ "futures-executor",
  "log",
+ "platform-geolocation",
  "serde",
  "serde_json",
  "specta",
@@ -6733,19 +6735,14 @@ dependencies = [
 name = "tauri-plugin-notification"
 version = "2.3.3"
 dependencies = [
+ "futures-executor",
  "log",
- "notify-rust",
- "rand 0.9.4",
+ "platform-notification",
  "serde",
  "serde_json",
- "serde_repr",
  "tauri",
  "tauri-plugin",
  "thiserror 2.0.12",
- "time",
- "url",
- "win7-notifications",
- "windows-version",
 ]
 
 [[package]]
