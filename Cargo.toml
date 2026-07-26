@@ -1,12 +1,16 @@
 [workspace]
 members = [
   "core/*",
+  "adapters/dioxus/*",
   "plugins/*",
   "plugins/*/tests/*",
   "plugins/updater/tests/updater-migration/v2-app",
   "plugins/*/examples/*/src-tauri",
   "examples/*/src-tauri",
 ]
+# The Dioxus example is a standalone workspace: its renderer stack (wry/tao)
+# can't co-resolve with the Tauri version pinned by the plugins.
+exclude = ["examples/dioxus-geolocation"]
 resolver = "2"
 
 [workspace.dependencies]
