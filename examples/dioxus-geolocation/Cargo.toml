@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "dioxus-geolocation-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+dioxus = { version = "0.7", features = [] }
+dioxus-geolocation = { path = "../../adapters/dioxus/dioxus-geolocation" }
+
+[features]
+default = ["mobile"]
+web = ["dioxus/web"]
+desktop = ["dioxus/desktop"]
+mobile = ["dioxus/mobile"]

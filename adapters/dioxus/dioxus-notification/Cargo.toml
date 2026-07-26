@@ -1,0 +1,18 @@
+[package]
+name = "dioxus-notification"
+description = "Idiomatic Dioxus bindings for the platform-notification core crate"
+version = "0.1.0"
+edition = { workspace = true }
+authors = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+
+[dependencies]
+platform-notification = { workspace = true }
+dioxus = { version = "0.7", default-features = false, features = ["hooks", "signals"] }
+
+[features]
+windows7-compat = ["platform-notification/windows7-compat"]
+# Reserved: will emit manganis symbols so `dx` can inject the required
+# AndroidManifest.xml / Info.plist entries automatically.
+dx = []
