@@ -1,0 +1,17 @@
+[package]
+name = "dioxus-geolocation"
+description = "Idiomatic Dioxus bindings for the platform-geolocation core crate"
+version = "0.1.0"
+edition = { workspace = true }
+authors = { workspace = true }
+license = { workspace = true }
+repository = { workspace = true }
+
+[dependencies]
+platform-geolocation = { workspace = true }
+dioxus = { version = "0.7", default-features = false, features = ["hooks", "signals"] }
+
+[features]
+# Reserved: will emit manganis symbols so `dx` can inject the required
+# AndroidManifest.xml / Info.plist entries automatically.
+dx = []
